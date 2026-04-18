@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LangGraph Agent Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="ambient"></div>
+
+    <div class="layout">
+        <header class="hero">
+            <h1>LangGraph Agent Studio</h1>
+        </header>
+
+        <section class="main-card">
+            <div class="chat-head">
+                <div>
+                    <h2>Chat Console</h2>
+                </div>
+                <button id="resetButton" class="ghost-btn" type="button">Reset Session</button>
+            </div>
+
+            <div id="chatFeed" class="chat-feed" aria-live="polite"></div>
+
+            <div class="quick-row" aria-label="quick examples">
+                <button class="chip" type="button" data-chip="Explain retrieval augmented generation in simple words">Quick Ask</button>
+                <button class="chip" type="button" data-chip="Plan my next 2 hours for AI exam prep">Quick Plan</button>
+                <button class="chip" type="button" data-chip="Remind me to submit SEA lab at 5 PM tomorrow">Quick Reminder</button>
+            </div>
+
+            <form id="composer" class="composer" autocomplete="off">
+                <input
+                    id="messageInput"
+                    type="text"
+                    placeholder="Ask anything..."
+                    maxlength="500"
+                    required
+                >
+                <button id="sendButton" type="submit">Send</button>
+            </form>
+
+            <p id="statusLine" class="status-line">Ready</p>
+        </section>
+
+        <aside class="side-panel">
+            <article class="brain-card">
+                <h3>Perception</h3>
+                <div id="perceptionPanel" class="kv-list"></div>
+            </article>
+
+            <article class="brain-card">
+                <h3>Decision</h3>
+                <p id="decisionPanel" class="decision-pill">No decision yet.</p>
+            </article>
+
+            <article class="brain-card">
+                <h3>Action Trace</h3>
+                <ul id="traceList" class="trace-list">
+                    <li>No trace yet.</li>
+                </ul>
+            </article>
+
+            <article class="brain-card">
+                <h3>Notes Memory</h3>
+                <ul id="notesList" class="notes-list">
+                    <li>No notes stored.</li>
+                </ul>
+            </article>
+        </aside>
+    </div>
+
+    <script>
+        window.__INITIAL_HISTORY__ = {{ history | tojson }};
+        window.__INITIAL_NOTES__ = {{ notes | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
