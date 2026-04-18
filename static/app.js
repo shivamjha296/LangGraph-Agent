@@ -48,16 +48,22 @@ function escapeHtml(rawText) {
 
 function formatAssistantMarkup(text) {
     const escaped = escapeHtml(text || "");
+
+    // Basic safe inline markdown support for bold and italic styles.
     return escaped
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/__(.+?)__/g, "<strong>$1</strong>")
+        .replace(/(^|[\s(])\*([^*\n]+?)\*(?=([\s).,!?:;]|$))/g, "$1<em>$2</em>")
+        .replace(/(^|[\s(])_([^_\n]+?)_(?=([\s).,!?:;]|$))/g, "$1<em>$2</em>")
         .replace(/\n/g, "<br>");
 }
 
 function stripSimpleMarkdown(text) {
     return String(text || "")
         .replace(/\*\*(.+?)\*\*/g, "$1")
-        .replace(/__(.+?)__/g, "$1");
+        .replace(/__(.+?)__/g, "$1")
+        .replace(/(^|[\s(])\*([^*\n]+?)\*(?=([\s).,!?:;]|$))/g, "$1$2")
+        .replace(/(^|[\s(])_([^_\n]+?)_(?=([\s).,!?:;]|$))/g, "$1$2");
 }
 
 function formatValue(value) {
@@ -81,15 +87,15 @@ function renderWelcome() {
 
     const lead = document.createElement("p");
     lead.className = "welcome-lead";
-    lead.textContent = "Ask anything naturally. This assistant supports general chat, context memory, reminders, live weather, and quick calculations.";
+    lead.textContent = "This is your AI assistant for everyday help. Ask questions, plan tasks, brainstorm ideas, and continue with natural follow-up messages.";
 
     const list = document.createElement("ul");
     list.className = "welcome-list";
 
     const capabilities = [
-        "General Q&A and explanations",
-        "Follow-up memory across turns",
-        "Weather, reminders, and calculations",
+        "Clear answers and explanations",
+        "Planning and idea generation",
+        "Context-aware follow-up chat",
     ];
 
     capabilities.forEach((itemText) => {
@@ -100,7 +106,7 @@ function renderWelcome() {
 
     const hint = document.createElement("p");
     hint.className = "welcome-hint";
-    hint.textContent = "Try: explain cloud computing simply | remind me to submit lab tomorrow 5 PM | panvel then weather near me";
+    hint.textContent = "Example: I have a presentation tomorrow. Help me make a 3-step prep plan and draft a short opening paragraph.";
 
     card.appendChild(title);
     card.appendChild(lead);

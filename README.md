@@ -65,22 +65,11 @@ http://127.0.0.1:8000
 
 ## First-Time User Guide
 
-If you are new, start with these 3 simple steps:
+Start with a simple natural prompt:
 
-1. Ask one general question in natural language.
-2. Send a follow-up message without repeating all details.
-3. Try a reminder or weather query to see memory and tools in action.
+- `I have a presentation tomorrow. Help me make a 3-step prep plan and draft a short opening paragraph.`
 
-Good beginner examples:
-
-- `Explain cloud computing like I am a beginner.`
-- `I am in Panvel. What is the weather near me?`
-- `Remind me to submit SEA lab tomorrow at 5 PM.`
-- `Create a 2-hour AI revision plan for tonight.`
-
-Tip:
-
-- You can continue the same topic in multiple messages. The assistant keeps conversational context per session.
+Tip: You can continue with follow-up messages in the same chat.
 
 ## What you will see
 
